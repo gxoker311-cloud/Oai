@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Gxoker UBT Exam Set-37 </title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Montserrat:wght@500;700&family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --gold: #f59e0b; 
+            --neon-blue: #06b6d4;
+            --dark-bg: #020617;
+            --glass: rgba(15, 23, 42, 0.7);
+            --danger: #ff4757;
+            --success: #2ed573;
+            --rgb-glow: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: 'Montserrat', 'Pyidaungsu', sans-serif; }
+        
+        body { 
+            margin: 0; background: var(--dark-bg); color: #fff; overflow: hidden; 
+            display: flex; flex-direction: column; height: 100dvh;
+            background-image: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #020617 100%);
+        }
+
+        /* ✨ Animated RGB Border Header */
+        .top-bar { 
+            display: flex; align-items: center; background: #0f172a; height: 60px; padding: 0 15px; 
+            position: relative; border-bottom: 2px solid transparent;
+        }
+        .top-bar::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px;
+            background: var(--rgb-glow); background-size: 400%; animation: rgb-move 20s linear infinite;
+        }
+
+        .nav-brand { font-family: 'Orbitron'; font-weight: 900; color: var(--gold); font-size: 16px; letter-spacing: 1px; }
+        .timer { margin-left: auto; font-family: 'Orbitron'; font-size: 18px; color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+
+        .progress-rail { height: 4px; background: #1e293b; width: 100%; }
+        .progress-fill { height: 100%; background: var(--gold); width: 0%; transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 0 10px var(--gold); }
+
+        /* 📱 Main Layout (Compact) */
+        .main-content { display: flex; flex: 1; overflow: hidden; padding: 12px; gap: 12px; }
+        
+        .question-card { 
+            flex: 1.2; background: var(--glass); backdrop-filter: blur(10px); border-radius: 20px; 
+            border: 1px solid rgba(255,255,255,0.1); padding: 20px; overflow-y: auto; 
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .q-badge { 
+            display: inline-block; padding: 3px 10px; background: var(--gold); color: #000; 
+            border-radius: 6px; font-size: 10px; font-weight: 900; margin-bottom: 12px; font-family: 'Orbitron';
+        }
+        .q-text { font-size: 14.5px; line-height: 1.6; font-weight: 700; color: #e2e8f0; white-space: pre-line; }
+
+        .answer-zone { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+        
+        /* 💎 Glassmorphism Buttons */
+        .opt-item { 
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); 
+            padding: 14px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; 
+            transition: all 0.3s ease; font-weight: 500; font-size: 13.5px;
+        }
+        .opt-item:hover { background: rgba(255,255,255,0.08); border-color: var(--neon-blue); }
+        .opt-item.active { 
+            background: rgba(6, 182, 212, 0.15); border-color: var(--neon-blue); 
+            color: var(--neon-blue); box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+        }
+        
+        .opt-num { 
+            width: 24px; height: 24px; border: 1px solid currentColor; border-radius: 6px; 
+            display: flex; align-items: center; justify-content: center; margin-right: 12px; 
+            font-size: 11px; font-weight: 800; font-family: 'Orbitron';
+        }
+
+        /* 🚀 Bottom Controls */
+        .footer-nav { 
+            display: flex; height: 75px; background: #0f172a; border-top: 1px solid #1e293b; 
+            padding: 12px; gap: 10px; align-items: center;
+        }
+        .nav-btn { 
+            height: 100%; border-radius: 12px; border: none; font-weight: 800; cursor: pointer; 
+            font-size: 12px; letter-spacing: 1px; transition: 0.3s;
+        }
+        .btn-prev { background: #1e293b; color: #94a3b8; flex: 1; }
+        .btn-next { background: var(--gold); color: #000; flex: 1; }
+        .btn-submit { 
+            background: var(--danger); color: #fff; flex: 1.5; 
+            box-shadow: 0 0 20px rgba(255, 71, 87, 0.3);
+        }
+
+        /* 🏆 Result Screen (Neon) */
+        #result-screen { 
+            position: fixed; inset: 0; z-index: 1000; background: var(--dark-bg); 
+            display: none; flex-direction: column; align-items: center; padding: 30px 15px; overflow-y: auto; 
+        }
+        .score-circle { 
+            width: 150px; height: 150px; border: 5px solid var(--gold); border-radius: 50%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            margin: 20px 0; box-shadow: 0 0 30px rgba(245, 158, 11, 0.4);
+        }
+        .score-val { font-size: 45px; font-weight: 900; font-family: 'Orbitron'; color: var(--gold); }
+        .review-card { 
+            background: #1e293b; border-radius: 15px; width: 100%; max-width: 500px; 
+            padding: 15px; margin-bottom: 10px; font-size: 13px; border-left: 5px solid #334155;
+        }
+        .is-correct { border-left-color: var(--success); }
+        .is-wrong { border-left-color: var(--danger); }
+
+        @keyframes rgb-move { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        @media (max-width: 768px) { 
+            .main-content { flex-direction: column; } 
+            .question-card { flex: none; height: 42%; } 
+            .opt-item { padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="nav-brand">GXOKER စနစ်သစ် UBT SET-37</div>
+        <div class="timer" id="timer-display">20:00</div>
+    </div>
+    <div class="progress-rail"><div class="progress-fill" id="p-fill"></div></div>
+
+    <div class="main-content">
+        <div class="question-card">
+            <div class="q-badge" id="q-idx">QUESTION 01</div>
+            <div class="q-text" id="q-text">Loading Questions...</div>
+        </div>
+        <div class="answer-zone" id="ans-options"></div>
+    </div>
+
+    <div class="footer-nav">
+        <button class="nav-btn btn-prev" onclick="changeQ(-1)">PREVIOUS</button>
+        <button class="nav-btn btn-next" onclick="changeQ(1)">NEXT</button>
+        <button class="nav-btn btn-submit" onclick="finishTest()">SUBMIT TEST</button>
+    </div>
+
+    <div id="result-screen">
+        <h3 style="font-family:'Orbitron'; color: var(--neon-blue);">FINAL SCORE</h3>
+        <div class="score-circle">
+            <span class="score-val" id="final-score">0</span>
+            <span style="font-size:10px; font-weight:800;">POINTS</span>
+        </div>
+        <button class="nav-btn btn-next" style="width: 200px; height: 50px; flex:none; margin-bottom: 20px;" onclick="location.reload()">RETAKE TEST</button>
+        <div id="review-list" style="width:100%;"></div>
+    </div>
+
+<script>
+    const quizData = [
+        { q: "1. 다음 단어와 의미가 가장 비슷한 것을 고르십시오.\n[결함이 발견되다]", a: ["고장이 나다", "수리가 끝나다", "성능이 좋다", "작동을 멈추다"], c: 0 },
+        { q: "2. 다음 단어의 반대말을 고르십시오.\n[임금을 체불하다]", a: ["월급을 주다", "수당을 삭감하다", "보너스를 신청하다", "가불을 받다"], c: 0 },
+        { q: "3. 다음 단어와 관계있는 것은 무엇입니까?\n[용접면, 절연장갑, 방진마스크, 보안경]", a: ["청소 도구", "개인 보호구", "수공구 종류", "측정 기구"], c: 1 },
+        { q: "4. 다음 단어와 의미가 가장 비슷한 것을 고르십시오.\n[재고를 파악하다]", a: ["물건을 생산하다", "수량을 확인하다", "물품을 운반하다", "포장을 완료하다"], c: 1 },
+        { q: "5. 다음 단어의 반대말을 고르십시오.\n[상태가 양호하다]", a: ["성능이 우수하다", "모양이 비슷하다", "품질이 불량하다", "색깔이 선명하다"], c: 2 },
+        { q: "6. 다음 단어와 관계있는 것은 무엇입니까?\n[너트, 볼트, 나사못, 사포]", a: ["조립 및 연마 자재", "절단용 기계", "전열 기구", "운반 장비"], c: 0 },
+        { q: "7. 다음 단어와 의미가 가장 비슷한 것을 고르십시오.\n[작업을 중단하다]", a: ["일을 시작하다", "일을 멈추다", "일을 미루다", "일을 끝내다"], c: 1 },
+        { q: "8. 다음 단어의 반대말을 고르십시오.\n[수직이다]", a: ["수평이다", "평평하다", "길쭉하다", "동그랗다"], c: 0 },
+        { q: "9. 다음 단어와 관계있는 것은 무엇입니까?\n[지게차, 기중기, 컨베이어, 손수레]", a: ["포장 기계", "운반 및 하역 장비", "절단 공구", "가공 장비"], c: 1 },
+        { q: "10. 다음 단어와 의미가 가장 비슷한 것을 고르십시오.\n[환경을 조성하다]", a: ["분위기를 만들다", "장소를 옮기다", "규칙을 어기다", "상태를 점검하다"], c: 0 },
+        { q: "11. 다음 단어의 반대말을 고르십시오.\n[소음이 심하다]", a: ["공기가 맑다", "소리가 작다", "주위가 정숙하다", "환경이 깨끗하다"], c: 2 },
+        { q: "12. 다음 단어와 관계있는 것은 무엇입니까?\n[냉방, 난방, 환기, 온도 조절]", a: ["식당 관리", "창고 관리", "축사 환경 관리", "제품 검사"], c: 2 },
+        { q: "13. 다음 단어와 의미가 가장 비슷한 것을 고르십시오.\n[규정을 준수하다]", a: ["법을 지키다", "약속을 어기다", "계약을 취소하다", "서류를 제출하다"], c: 0 },
+        { q: "14. 다음 단어의 반대말을 고르십시오.\n[시야가 확보되다]", a: ["눈이 아프다", "시력이 나쁘다", "앞이 가려지다", "빛이 환하다"], c: 2 },
+        { q: "15. 다음 단어와 관계있는 것은 무엇입니까?\n[버니어켈리퍼스, 줄자, 저울, 각도기]", a: ["절단 도구", "측정 기구", "도장 도구", "용접 기구"], c: 1 },
+        { q: "16. 다음 단어와 의미가 가장 비슷한 것을 고르십시오.\n[부상을 방지하다]", a: ["사고를 예방하다", "상처를 치료하다", "위험을 알리다", "보호구를 버리다"], c: 0 },
+        { q: "17. 다음 단어의 반대말을 고르십시오.\n[표면이 매끄럽다]", a: ["바닥이 딱딱하다", "겉면이 거칠다", "무게가 가볍다", "두께가 얇다"], c: 1 },
+        { q: "18. 다음 단어와 관계있는 것은 무엇입니까?\n[분뇨, 악취, 폐수, 소음]", a: ["근무 혜택", "생산 공정", "작업장 유해 요인", "포장 방법"], c: 2 },
+        { q: "19. 다음 단어와 의미가 가장 비슷한 것을 고르십시오.\n[전원을 차단하다]", a: ["전기를 연결하다", "전기를 낭비하다", "전기를 끊다", "스위치를 켜다"], c: 2 },
+        { q: "20. 다음 단어의 반대말을 고르십시오.\n[근무지가 고정되다]", a: ["장소가 정해지다", "위치가 변경되다", "시간이 연장되다", "급여가 인상되다"], c: 1 }
+    ];
+
+    let current = 0, answers = Array(20).fill(null), timeLeft = 1200;
+
+    function render() {
+        const data = quizData[current];
+        document.getElementById('q-idx').innerText = `QUESTION ${current + 1} / 20`;
+        document.getElementById('q-text').innerText = data.q;
+        document.getElementById('ans-options').innerHTML = data.a.map((opt, i) => `
+            <div class="opt-item ${answers[current] === i ? 'active' : ''}" onclick="selectOpt(${i})">
+                <div class="opt-num">${i + 1}</div>
+                <div>${opt}</div>
+            </div>
+        `).join('');
+        document.getElementById('p-fill').style.width = `${(answers.filter(x => x !== null).length / 20) * 100}%`;
+    }
+
+    function selectOpt(i) { answers[current] = i; render(); }
+    function changeQ(dir) { if(current+dir >= 0 && current+dir < 20) { current += dir; render(); } }
+
+    const timer = setInterval(() => {
+        timeLeft--;
+        let m = Math.floor(timeLeft/60), s = timeLeft%60;
+        document.getElementById('timer-display').innerText = `${m}:${s<10?'0':''}${s}`;
+        if(timeLeft <= 0) finishTest();
+    }, 1000);
+
+    function finishTest() {
+        if(!confirm("မေးခွန်းတွေ အကုန်ဖြေပြီးပြီလား?")) return;
+        clearInterval(timer);
+        const score = answers.filter((a, i) => a === quizData[i].c).length * 5;
+        document.getElementById('final-score').innerText = score;
+        document.getElementById('result-screen').style.display = 'flex';
+        
+        document.getElementById('review-list').innerHTML = quizData.map((d, i) => `
+            <div class="review-card ${answers[i] === d.c ? 'is-correct' : 'is-wrong'}">
+                <b>Q${i+1}. ${answers[i] === d.c ? 'CORRECT' : 'WRONG'}</b><br>
+                ${d.q}<br>
+                <span style="color:var(--success)">Correct: ${d.a[d.c]}</span>
+            </div>
+        `).join('');
+    }
+
+    render();
+</script>
+</body>
+</html>
+
